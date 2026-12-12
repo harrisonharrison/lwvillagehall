@@ -1,0 +1,209 @@
+/* Long Wittenham Village Hall – one-page site */
+
+:root {
+  --brick: #a2402a;       /* red brick of the hall – second accent */
+  --green: #2f5a45;       /* the front door and benches – main accent */
+  --green-dark: #1f3e2f;
+  --stone: #6c6660;
+  --ink: #26221f;
+  --paper: #fbf8f4;
+  --sand: #f2ece4;
+  --sage: #e8efe9;
+  --line: #e3dbd1;
+  --radius: 14px;
+  --wrap: 1120px;
+  --serif: "DM Serif Display", Georgia, serif;
+  --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--green); }
+a:hover { color: var(--green-dark); }
+
+.wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.15; margin: 0 0 .6em; }
+h1 { font-size: clamp(2.4rem, 5.5vw, 4rem); letter-spacing: -.01em; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
+h3 { font-size: 1.45rem; }
+p { margin: 0 0 1.1em; }
+address { font-style: normal; }
+
+.eyebrow {
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--brick);
+  margin-bottom: .8rem;
+}
+.small { font-size: .95rem; color: var(--stone); margin-top: 1.25rem; }
+
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(251, 248, 244, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 72px; }
+
+.wordmark { text-decoration: none; line-height: 1; display: inline-grid; }
+.wm-main { font-family: var(--serif); font-size: 1.55rem; color: var(--green); }
+.wm-sub { font-size: .74rem; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--brick); margin-top: 4px; }
+
+.site-nav { display: flex; gap: 1.75rem; align-items: center; }
+.site-nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: .98rem; }
+.site-nav a:hover { color: var(--green); }
+.site-nav .nav-cta {
+  background: var(--green); color: #fff; padding: .55rem 1.1rem; border-radius: 999px;
+}
+.site-nav .nav-cta:hover { background: var(--green-dark); color: #fff; }
+
+.nav-toggle {
+  display: none;
+  font: inherit; font-weight: 500;
+  background: none; border: 1px solid var(--line); border-radius: 999px;
+  padding: .45rem 1rem; color: var(--ink); cursor: pointer;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block; text-decoration: none; font-weight: 500;
+  padding: .85rem 1.5rem; border-radius: 999px; transition: background .2s, color .2s, border-color .2s;
+}
+.btn-primary { background: var(--green); color: #fff; }
+.btn-primary:hover { background: var(--green-dark); color: #fff; }
+.btn-ghost { border: 1.5px solid var(--ink); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--green); color: var(--green); }
+
+/* Hero */
+.hero { padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(3rem, 7vw, 5.5rem); }
+.hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.lead { font-size: 1.2rem; color: #4a4440; max-width: 36rem; }
+.tags { list-style: none; padding: 0; margin: 1.6rem 0 2rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.tags li {
+  font-size: .9rem; padding: .35rem .85rem; border-radius: 999px;
+  background: var(--sand); color: var(--stone); font-weight: 500;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.hero-image { margin: 0; position: relative; }
+.hero-image img { border-radius: var(--radius); aspect-ratio: 4 / 3.4; object-fit: cover; width: 100%; }
+.hero-image::before {
+  content: ""; position: absolute; inset: auto -14px -14px auto; width: 55%; height: 55%;
+  background: var(--brick); border-radius: var(--radius); z-index: -1; opacity: .9;
+}
+
+/* Sections */
+.section { padding: clamp(4rem, 9vw, 7rem) 0; }
+.section-tint { background: var(--sand); }
+.section-intro { max-width: 44rem; color: #4a4440; font-size: 1.1rem; }
+
+/* Gallery – grows automatically as photos are added */
+.gallery {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem; margin-top: 2.5rem;
+}
+.gallery-item { display: block; border-radius: var(--radius); overflow: hidden; background: var(--sand); }
+.gallery-item img {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  transition: transform .35s ease;
+}
+.gallery-item:hover img, .gallery-item:focus-visible img { transform: scale(1.04); }
+
+.lightbox {
+  border: 0; padding: 0; background: transparent; max-width: 92vw; max-height: 92vh; overflow: visible;
+}
+.lightbox::backdrop { background: rgba(20, 18, 16, .85); }
+.lightbox img { max-width: 92vw; max-height: 88vh; width: auto; border-radius: 8px; }
+.lightbox-close {
+  position: absolute; top: -2.75rem; right: 0;
+  font: inherit; font-size: 2rem; line-height: 1; color: #fff;
+  background: none; border: 0; cursor: pointer;
+}
+
+/* Regular users cards – wraps onto new rows as groups are added */
+.cards {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem; margin-top: 2.5rem;
+}
+.card {
+  background: var(--paper); border-radius: var(--radius); padding: 1.75rem 1.6rem;
+  border: 1px solid var(--line); display: flex; flex-direction: column;
+}
+.card h3 { margin-bottom: .4rem; }
+.card p { margin: 0 0 1rem; color: #4a4440; }
+.card-link { margin-top: auto; font-weight: 500; text-decoration: none; }
+.card-link::after { content: " →"; }
+
+/* Facilities */
+.facilities-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.facilities-photo { margin: 0; }
+.facilities-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.creds { list-style: none; padding: 0; margin: 1.75rem 0 0; border-top: 1px solid var(--line); }
+.creds li { padding: .8rem 0; border-bottom: 1px solid var(--line); color: #4a4440; }
+
+/* Booking */
+.section-book { background: var(--sage); }
+.book-inner { max-width: 760px; text-align: center; }
+.book-inner .section-intro { margin-inline: auto; }
+
+/* Contact */
+.contact { background: var(--ink); color: #f3eee8; }
+.contact .eyebrow { color: #e8a08c; }
+.contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+.contact-list { list-style: none; padding: 0; margin: 0; }
+.contact-list li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,.14); }
+.contact-list li:first-child { border-top: 1px solid rgba(255,255,255,.14); }
+.contact-list span { color: #a9a29a; font-size: .9rem; padding-top: .1rem; }
+.contact-list a, .contact-list address, .contact-list p { color: #fff; text-decoration: none; font-weight: 500; word-break: break-word; margin: 0; }
+.contact-list a:hover { color: #e8a08c; }
+
+/* Footer */
+.site-footer { background: var(--ink); color: #a9a29a; border-top: 1px solid rgba(255,255,255,.1); font-size: .9rem; }
+.site-footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.5rem 0; }
+.site-footer p { margin: 0; }
+.site-footer a { color: #a9a29a; text-decoration: none; }
+.site-footer a:hover { color: #fff; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero-grid, .facilities-grid, .contact-inner { grid-template-columns: 1fr; }
+  .hero-image { order: -1; }
+}
+
+@media (max-width: 760px) {
+  .nav-toggle { display: inline-block; }
+  .site-nav {
+    display: none; position: absolute; top: 72px; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--paper); border-bottom: 1px solid var(--line); padding: .5rem 1.25rem 1.25rem;
+  }
+  .site-nav.open { display: flex; }
+  .site-nav a { padding: .85rem 0; border-bottom: 1px solid var(--line); }
+  .site-nav .nav-cta { margin-top: 1rem; text-align: center; border-bottom: 0; }
+  .hero-image::before { inset: auto -8px -8px auto; }
+}
+
+@media (max-width: 480px) {
+  .contact-list li { grid-template-columns: 1fr; gap: .15rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .gallery-item img { transition: none; }
+}
