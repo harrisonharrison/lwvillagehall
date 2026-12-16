@@ -161,6 +161,14 @@ address { font-style: normal; }
 .section-book { background: var(--sage); }
 .book-inner { max-width: 760px; text-align: center; }
 .book-inner .section-intro { margin-inline: auto; }
+.calendar-embed {
+  margin-top: 2rem; background: #fff; border: 1px solid var(--line);
+  border-radius: var(--radius); overflow: hidden;
+}
+.plus-sign { color: #1e88e5; font-weight: 700; font-size: 1.25em; line-height: 1; }
+.book-after { margin-top: 2.5rem; }
+.calendar-embed iframe { display: block; width: 100%; height: 870px; border: 0; }
+@media (max-width: 760px) { .calendar-embed iframe { height: 720px; } }
 
 /* Contact */
 .contact { background: var(--ink); color: #f3eee8; }
