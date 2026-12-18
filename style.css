@@ -165,6 +165,21 @@ address { font-style: normal; }
   margin-top: 2rem; background: #fff; border: 1px solid var(--line);
   border-radius: var(--radius); overflow: hidden;
 }
+.callouts {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
+  max-width: 960px; margin: 1.75rem auto 1.5rem;
+}
+.callout {
+  background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--green);
+  border-radius: var(--radius); padding: 1.75rem 1.6rem;
+}
+.callout-icon {
+  width: 48px; height: 48px; border-radius: 50%; margin-bottom: 1rem;
+  display: grid; place-items: center; background: var(--sage); color: var(--green);
+}
+.callout h3 { margin-bottom: .5rem; }
+.callout p { margin: 0; color: #4a4440; }
+@media (max-width: 700px) { .callouts { grid-template-columns: 1fr; } }
 .plus-sign { color: #1e88e5; font-weight: 700; font-size: 1.25em; line-height: 1; }
 .book-after { margin-top: 2.5rem; }
 .calendar-embed iframe { display: block; width: 100%; height: 870px; border: 0; }
