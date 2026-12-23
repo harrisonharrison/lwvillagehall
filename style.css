@@ -246,6 +246,7 @@ address { font-style: normal; }
 /* Table tennis page */
 .hero-image-wide img { aspect-ratio: 16 / 9; }
 .cards-wide { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+.card-full { grid-column: 1 / -1; }
 .text-wrap { max-width: 820px; }
 .text-subhead { margin-top: 2.5rem; }
 
